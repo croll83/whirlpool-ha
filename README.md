@@ -4,8 +4,9 @@ Custom version of the Home Assistant `whirlpool` integration.
 
 - Based on the official integration of Home Assistant 2026.10.4.
 - Bundles the `whirlpool-sixth-sense` library (`wp/`) with HTTP API support for
-  built-in microwaves such as the W9 MWO (`ddm_cooking_bi_mwo_*`), proposed
-  upstream in abmantis/whirlpool-sixth-sense#227.
+  built-in microwaves such as the W9 MWO (`ddm_cooking_bi_mwo_*`), merged
+  upstream in abmantis/whirlpool-sixth-sense#227 (commit e6638ad, not yet in a
+  release). `wp/httpapi/microwave.py` is identical to upstream e6638ad.
 - Adds microwave entities: state, door, light, time remaining, power,
   temperature, total cycles and a stop button.
 
