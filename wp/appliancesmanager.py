@@ -12,6 +12,7 @@ from .httpapi.appliancesmanager import AppliancesManager as HttpAppliancesManage
 from .microwave import Microwave
 from .oven import Oven
 from .refrigerator import Refrigerator
+from .types import Region
 from .washer import Washer
 
 LOGGER = logging.getLogger(__name__)
@@ -24,6 +25,7 @@ class AppliancesManager:
         auth: Auth,
         session: aiohttp.ClientSession,
     ):
+        self._backend_selector = backend_selector
         self._http_appliances_manager = HttpAppliancesManager(
             backend_selector, auth, session, self._update_appliances
         )
@@ -84,6 +86,12 @@ class AppliancesManager:
         """Connect to APIs"""
         if not await self._http_appliances_manager.connect():
             return False
+        if self._backend_selector.region is not Region.US:
+            # Local change, not upstream: awsiot only knows the US endpoints
+            # (see awsiot/auth.py), which answer 401 to accounts of other
+            # regions and log an error at every startup.
+            LOGGER.debug("Skipping AWS IoT: only available in the US region")
+            return True
         if not await self._aws_appliances_manager.connect():
             LOGGER.info("No AWS IoT connection. This is expected on some accounts.")
         return True
